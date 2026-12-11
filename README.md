@@ -6,6 +6,8 @@ Companion code for the article *Build a Lead Follow-Up Assistant with Claude and
 
 ## How it works
 
+![Diagram: Claude talks to the Python MCP server over stdio; the server reads Google Sheets with a read-only scope and saves Gmail drafts with a compose-only scope](docs/images/architecture.png)
+
 ```
 Claude Desktop / Claude Code
         │  MCP over stdio
@@ -27,6 +29,23 @@ Python MCP server (server.py)
 - Python 3.10 or newer
 - A Google account
 - Claude Desktop or Claude Code
+
+## Try it without Google
+
+You can see the tools work before you set up any Google access. The demo runs the real `server.py` tools over MCP (stdio), but reads leads from `sample_leads.csv` (fictional test data) instead of Google Sheets. `create_gmail_draft` is not called in the demo, because it needs Gmail.
+
+```bash
+pip install -r requirements.txt
+python demo/run_demo.py
+```
+
+To use your own CSV with the same columns, set `LEADS_CSV_PATH=/path/to/leads.csv`.
+
+Output from a real run of the demo:
+
+![Terminal output of demo/run_demo.py: the three tools and list_stale_leads returning four leads](docs/images/demo-list-stale-leads.png)
+
+![Terminal output of get_lead for one lead with an email and one without, plus the server log](docs/images/demo-get-lead-and-log.png)
 
 ## Setup
 
